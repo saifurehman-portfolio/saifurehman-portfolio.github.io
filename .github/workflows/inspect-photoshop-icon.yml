@@ -1,0 +1,27 @@
+name: Inspect Photoshop Icon Markup
+on:
+  push:
+    paths:
+      - '.github/workflows/inspect-photoshop-icon.yml'
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect current Photoshop and resume markup
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path("index.html").read_text(encoding="utf-8",errors="replace")
+          print("FILE_BYTES",len(s))
+          for needle in ("Photoshop", "photoShop", "View Resume", "VIEW RESUME", "Creative Manager", "Creative Director", "Creative Lead"):
+              matches=list(re.finditer(re.escape(needle),s,re.I))
+              print("NEEDLE",repr(needle),"MATCHES",len(matches))
+              for m in matches[:5]:
+                  piece=s[max(0,m.start()-450):min(len(s),m.end()+400)]
+                  print("CONTEXT",repr(piece)[:900])
+          PY
