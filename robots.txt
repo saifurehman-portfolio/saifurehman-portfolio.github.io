@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saifurehman-portfolio.github.io/sitemap.xml
